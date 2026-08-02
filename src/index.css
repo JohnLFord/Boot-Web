@@ -1,0 +1,86 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6ea8ff 0%, #c7e6ff 45%, #9fc5ff 100%);
+  font-family:
+    "Segoe UI",
+    Tahoma,
+    Geneva,
+    Verdana,
+    sans-serif;
+  color: #111827;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.mylife-card,
+.side-card,
+.center-panel {
+  background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(231,242,255,0.08) 45%, rgba(209,227,255,0.05) 100%);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #ffffff;
+}
+
+.mylife-card {
+  padding: 2.5rem 3rem;
+  min-width: 320px;
+  text-align: center;
+}
+
+.side-card {
+  width: 300px;
+  min-height: 380px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.center-panel {
+  padding: 2.5rem 3rem;
+  min-width: 500px;
+  text-align: center;
+}
+
+.mylife-card h1,
+.mylife-card h2,
+.side-card h2,
+.center-panel h1 {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(124,124,124,0.85), 0 0 1px rgba(192,192,192,0.9);
+}
+
+.mylife-card p,
+.side-card p,
+.center-panel p {
+  color: #f8fbff;
+  text-shadow: 0 1px 2px rgba(124,124,124,0.85), 0 0 1px rgba(192,192,192,0.9);
+}
