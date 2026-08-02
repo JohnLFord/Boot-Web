@@ -1,24 +1,37 @@
-export interface Post {
+export type TaskStatus = "todo" | "in-progress" | "done";
+
+export interface Task {
   id: string;
   title: string;
-  platform: string;
-  content: string;
-  createdAt: string;    
+  description: string;
+  status: TaskStatus;
+  dueDate: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export interface Platform {
-    id: string;
-    name: string;
-    icon: string;   
+export type TaskInput = {
+  title: string;
+  description: string;
+  status: TaskStatus;
+  dueDate: string;
+};
+
+export interface TaskFormErrors {
+  title?: string;
+  description?: string;
+  dueDate?: string;
 }
 
-export interface User {
-    id: string;
-    username: string;
-    email: string;
-    password: string;    
+export interface AppUser {
+  sub: string;
+  name?: string;
+  email?: string;
 }
+
 export interface Message {
-id: string;
-text: string;
+  id: string;
+  text: string;
+  createdAt?: string;
+  updatedAt?: string;
 }

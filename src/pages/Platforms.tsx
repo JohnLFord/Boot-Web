@@ -1,12 +1,26 @@
 const Platforms = () => {
+  const apiBaseUrl =
+    import.meta.env.VITE_API_URL ||
+    "http://localhost:8000";
+  const xHandle = "f1nish3r6418";
+  const xConnected = localStorage.getItem("x_web_connected") === "true";
+
   const handleLinkedInConnect = () => {
     window.location.href =
-      "http://127.0.0.1:8000/linkedin/login";
+      `${apiBaseUrl}/linkedin/login`;
   };
 
-  const handleXConnect = () => {
-    window.location.href =
-      "http://127.0.0.1:8000/x/login";
+  const handleXWebConnect = () => {
+    localStorage.setItem("x_web_connected", "true");
+    window.open("https://x.com/login", "_blank", "noopener,noreferrer");
+  };
+
+  const openXProfile = () => {
+    window.open(`https://x.com/${xHandle}`, "_blank", "noopener,noreferrer");
+  };
+
+  const disconnectXWeb = () => {
+    localStorage.removeItem("x_web_connected");
   };
 
   return (
@@ -33,14 +47,16 @@ const Platforms = () => {
         <h2>X</h2>
 
         <p>
-          ✅ Status: Ready for Integration
+          {xConnected
+            ? `✅ Status: Web flow ready for @${xHandle}`
+            : `✅ Status: Web flow ready (no API required)`}
         </p>
 
-        <button
-          onClick={handleXConnect}
-        >
-          Connect X
-        </button>
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          <button onClick={handleXWebConnect}>Open X Login</button>
+          <button onClick={openXProfile}>Open My X Profile</button>
+          <button onClick={disconnectXWeb}>Reset X Web Status</button>
+        </div>
       </div>
     </div>
   );
