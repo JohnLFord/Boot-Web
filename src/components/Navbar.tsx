@@ -1,14 +1,13 @@
 import { Link } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
+import { useAuth } from "../context/AuthContext";
 import type { AppUser } from "../types";
 
 function Navbar() {
-  const { isAuthenticated, loginWithRedirect, logout, user } = useAuth0();
+  const { isAuthenticated: auth0Authenticated, user } = useAuth0();
+  const { isAuthenticated, logout } = useAuth();
   const typedUser = (user as AppUser | undefined) ?? undefined;
-  const isAuthorizedUser = isAuthenticated && Boolean(typedUser?.sub);
-  const hasAuthConfig =
-    Boolean(import.meta.env.VITE_AUTH0_DOMAIN) &&
-    Boolean(import.meta.env.VITE_AUTH0_CLIENT_ID);
+  const isAuthorizedUser = isAuthenticated || (auth0Authenticated && Boolean(typedUser?.sub));
 
   return (
     <nav className="top-nav">
@@ -43,19 +42,14 @@ function Navbar() {
       <div className="nav-auth-row">
         {isAuthorizedUser ? (
           <button
-            onClick={() =>
-              logout({
-                logoutParams: {
-                  returnTo: window.location.origin,
-                },
-              })
-            }
+            onClick={() => {
+              logout();
+              window.location.assign("/login");
+            }}
           >
             Logout
           </button>
-        ) : (
-          <button disabled={!hasAuthConfig} onClick={() => loginWithRedirect()}>Login</button>
-        )}
+        ) : null}
       </div>
     </nav>
   );

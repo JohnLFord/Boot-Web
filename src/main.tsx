@@ -6,16 +6,19 @@ import App from './App';
 import './index.css';
 import './App.css';
 import { TaskProvider } from "./context/PostContext";
+import { AuthProvider } from "./context/AuthContext";
 
 const authDomain = import.meta.env.VITE_AUTH0_DOMAIN as string | undefined;
 const authClientId = import.meta.env.VITE_AUTH0_CLIENT_ID as string | undefined;
 
 const appTree = (
-  <TaskProvider>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </TaskProvider>
+  <AuthProvider>
+    <TaskProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </TaskProvider>
+  </AuthProvider>
 );
 
 createRoot(document.getElementById('root')!).render(

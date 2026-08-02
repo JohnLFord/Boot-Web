@@ -85,14 +85,18 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 2rem;
+  align-items: flex-start;
+  padding: 1.5rem 2rem 2rem;
 }
 
 .mylife-card {
   padding: 2.5rem 3rem;
   min-width: 320px;
   text-align: center;
+}
+
+.login-card {
+  margin-top: 1rem;
 }
 
 button,

@@ -1,30 +1,21 @@
 import { useAuth0 } from "@auth0/auth0-react";
 import { Link, Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const Login = () => {
-  const { loginWithRedirect, isAuthenticated, isLoading } = useAuth0();
+  const { loginWithRedirect, isAuthenticated: auth0Authenticated } = useAuth0();
+  const { isAuthenticated } = useAuth();
   const hasAuthConfig =
     Boolean(import.meta.env.VITE_AUTH0_DOMAIN) &&
     Boolean(import.meta.env.VITE_AUTH0_CLIENT_ID);
 
-  if (isLoading) {
-    return (
-      <div className="login-page">
-        <div className="mylife-card">
-          <h1>MyLife Login</h1>
-          <p>Loading authentication...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (isAuthenticated) {
+  if (isAuthenticated || auth0Authenticated) {
     return <Navigate to="/dashboard" replace />;
   }
 
   return (
     <div className="login-page">
-      <div className="mylife-card">
+      <div className="mylife-card login-card">
         <h1>MyLife Login</h1>
         <button disabled={!hasAuthConfig} onClick={() => loginWithRedirect()}>
           Login with Auth0
